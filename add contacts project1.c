@@ -6,7 +6,7 @@ int main(void)
     char name[100][50];
     char phone[100][15];
     char search[50];
-    int choice, count = 0, i;
+    int choice, count = 0, i, j, duplicate;
 
     while (1)
     {
@@ -30,9 +30,48 @@ int main(void)
 
                 printf("Enter name: ");
                 fgets(name[count], 50, stdin);
+                name[count][strcspn(name[count], "\n")] = '\0';
 
-                printf("Enter phone: ");
-                fgets(phone[count], 10, stdin);
+                duplicate = 0;
+
+                for (i = 0; i < count; i++)
+                {
+                    if (strcmp(name[i], name[count]) == 0)
+                    {
+                        duplicate = 1;
+                        break;
+                    }
+                }
+
+                if (duplicate == 1)
+                {
+                    printf("Name already exists.\n");
+                    break;
+                }
+
+                printf("Enter phone (10 digits): ");
+                fgets(phone[count], 15, stdin);
+                phone[count][strcspn(phone[count], "\n")] = '\0';
+
+                if (strlen(phone[count]) != 10)
+                {
+                    printf("Phone number must be exactly 10 digits.\n");
+                    break;
+                }
+
+                for (i = 0; i < 10; i++)
+                {
+                    if (phone[count][i] < '0' || phone[count][i] > '9')
+                    {
+                        break;
+                    }
+                }
+
+                if (i < 10)
+                {
+                    printf("Phone number must contain digits only.\n");
+                    break;
+                }
 
                 count++;
                 printf("Contact added successfully!\n");
@@ -45,15 +84,41 @@ int main(void)
                     break;
                 }
 
+                /* Sort contacts by name from A to Z. */
+                for (i = 0; i < count - 1; i++)
+                {
+                    for (j = i + 1; j < count; j++)
+                    {
+                        if (strcmp(name[i], name[j]) > 0)
+                        {
+                            char tempName[50];
+                            char tempPhone[15];
+
+                            strcpy(tempName, name[i]);
+                            strcpy(name[i], name[j]);
+                            strcpy(name[j], tempName);
+
+                            strcpy(tempPhone, phone[i]);
+                            strcpy(phone[i], phone[j]);
+                            strcpy(phone[j], tempPhone);
+                        }
+                    }
+                }
+
+                printf("\n%-6s %-25s %-15s\n", "S.No.", "Name", "Phone");
+                printf("-----------------------------------------------\n");
+
                 for (i = 0; i < count; i++)
                 {
-                    printf("\nName: %s\nPhone: %s\n", name[i], phone[i]);
+                    printf("%-6d %-25s %-15s\n",
+                           i + 1, name[i], phone[i]);
                 }
                 break;
 
             case 3:
                 printf("Enter name to search: ");
                 fgets(search, 50, stdin);
+                search[strcspn(search, "\n")] = '\0';
 
                 for (i = 0; i < count; i++)
                 {
