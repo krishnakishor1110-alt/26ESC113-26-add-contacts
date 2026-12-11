@@ -1,10 +1,12 @@
 #include <stdio.h>
+#include <string.h>
 
-int main()
+int main(void)
 {
-    char name[100][50], phone[100][15];
+    char name[100][50];
+    char phone[100][15];
     char search[50];
-    int choice, count = 0, i, j, found;
+    int choice, count = 0, i;
 
     while (1)
     {
@@ -12,73 +14,69 @@ int main()
         printf("\n2. View Contacts");
         printf("\n3. Search Contact");
         printf("\n4. Exit");
-
         printf("\nEnter choice: ");
+
         scanf("%d", &choice);
+        getchar();
 
         switch (choice)
         {
             case 1:
-                printf("Enter Name: ");
-                scanf("%s", name[count]);
+                if (count == 100)
+                {
+                    printf("Contact list is full.\n");
+                    break;
+                }
 
-                printf("Enter Phone: ");
-                scanf("%s", phone[count]);
+                printf("Enter name: ");
+                fgets(name[count], 50, stdin);
+
+                printf("Enter phone: ");
+                fgets(phone[count], 10, stdin);
 
                 count++;
-
-                printf("Contacts added successfully!\n");
+                printf("Contact added successfully!\n");
                 break;
 
             case 2:
+                if (count == 0)
+                {
+                    printf("No contacts yet.\n");
+                    break;
+                }
+
                 for (i = 0; i < count; i++)
                 {
-                    printf("\nName: %s", name[i]);
-                    printf("\nPhone: %s\n", phone[i]);
+                    printf("\nName: %s\nPhone: %s\n", name[i], phone[i]);
                 }
                 break;
 
             case 3:
-                printf("Enter Name to Search: ");
-                scanf("%s", search);
-
-                found = 0;
+                printf("Enter name to search: ");
+                fgets(search, 50, stdin);
 
                 for (i = 0; i < count; i++)
                 {
-                    j = 0;
-
-                    while (search[j] == name[i][j] &&
-                           search[j] != '\0')
+                    if (strcmp(search, name[i]) == 0)
                     {
-                        j++;
-                    }
-
-                    if (search[j] == '\0' &&
-                        name[i][j] == '\0')
-                    {
-                        printf("\nContact Found!\n");
-                        printf("Name: %s\nPhone: %s\n",
-                               name[i], phone[i]);
-
-                        found = 1;
+                        printf("\nContact found!\n");
+                        printf("Name: %s\nPhone: %s\n", name[i], phone[i]);
                         break;
                     }
                 }
 
-                if (found == 0)
+                if (i == count)
                 {
-                    printf("\nContact Not Found!\n");
+                    printf("Contact not found.\n");
                 }
                 break;
 
             case 4:
+                printf("Goodbye!\n");
                 return 0;
 
             default:
-                printf("Invalid Choice!\n");
+                printf("Invalid choice.\n");
         }
     }
-
-    return 0;
 }
